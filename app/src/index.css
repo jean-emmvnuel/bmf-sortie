@@ -658,11 +658,11 @@ a {
     font-size: clamp(4.5rem, 8vw, 6rem);
   }
   .timeline {
-    --rail-x: 60px;
+    --rail-x: 106px;
     gap: 44px;
   }
   .ev {
-    grid-template-columns: 50px 1fr;
+    grid-template-columns: 86px 1fr;
     column-gap: 40px;
     padding-left: 0;
   }

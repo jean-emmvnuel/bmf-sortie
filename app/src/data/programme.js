@@ -58,16 +58,29 @@ export const days = [
         // Plan Google Maps : le texte de recherche du lieu
         map: { query: 'Auchan Garden Plaza, Abidjan' },
       },
-      { time: '17h', title: 'Spa & détente', text: 'Hammam, jacuzzi, sieste. Le corps a bien mérité ça.', place: 'Spa à réserver' },
-      { time: '20h', title: 'Soirée jeux', text: 'Poker, blind test, FIFA, et un dîner fait maison.', place: 'À la maison' },
-      { time: 'Minuit', title: 'Dernier toast', text: 'Dernier verre, dernière photo. Rendez-vous l’an prochain.', place: 'À la maison' },
+      {
+        time: 'Ensuite',
+        title: 'Table ronde ou billard',
+        text: 'Juste après le grignotage : on se pose, on discute entre potes, ou on lance une partie de billard.',
+        place: 'Lieu à confirmer',
+      },
+      {
+        time: '19h',
+        title: 'Soirée jeux à Abidjan Mall',
+        text: 'Bowling, jeux et compagnie. Que le meilleur gagne.',
+        place: 'Abidjan Mall, Riviera',
+        image: '/lieux/abidjan-mall.jpg',
+        imageFocus: '50% 40%',
+        video: { tiktokId: '7663946957022448929', url: 'https://vt.tiktok.com/ZSsbp6Uad/' },
+      },
+      { time: 'Après', title: 'Le dîner', text: 'Après les jeux, on termine la journée autour d’un bon dîner.', place: 'Lieu à confirmer' },
     ],
   },
 ]
 
 export const dressCode = [
   { day: 'Jour 1 · Enjoy Life', title: 'Chic de soirée', text: 'Noir, or et tout ce qui brille. Chemise ouverte, belle robe, belles chaussures.', color: '#ff5a1f' },
-  { day: 'Jour 2 · Chill & Fun', title: 'Confort stylé', text: 'Survêt’ propre, sneakers, couleurs vives. Le confort, mais avec du style.', color: '#2f5bff' },
+  { day: 'Jour 2 · Chill & Fun', title: 'Une touche de noir', text: 'Avoir du noir dans son outfit. Le reste, c’est toi qui choisis.', color: '#2f5bff' },
 ]
 
 export const checklist = [
