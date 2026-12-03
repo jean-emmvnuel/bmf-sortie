@@ -8,38 +8,44 @@ export default function PlayingCard({ event, suit, index }) {
   const red = isRed(suit)
   const [open, setOpen] = useState(false)
   const media = mediaFor(event)
+  const [imgOk, setImgOk] = useState(true)
+  const photo = Boolean(event.image) && imgOk
+  const mediaButton = media ? (
+    <button
+      type="button"
+      className={`pcard-play pcard-play--${media.kind}`}
+      onClick={() => setOpen(true)}
+      aria-label={media.buttonLabel}
+    >
+      <Chip color={media.kind === 'map' ? 'green' : red ? 'red' : 'blue'} suit={suit} />
+      {media.kind === 'map' ? (
+        <svg className="pcard-play-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2.5a7 7 0 0 0-7 7c0 5.3 7 12 7 12s7-6.7 7-12a7 7 0 0 0-7-7Zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2Z" fill="currentColor" />
+        </svg>
+      ) : (
+        <svg className="pcard-play-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor" />
+        </svg>
+      )}
+    </button>
+  ) : null
   return (
-    <article className="pcard" style={{ '--i': index }}>
+    <article className={`pcard ${photo ? 'has-photo' : ''}`} style={{ '--i': index }}>
       <div className="pcard-inner">
         <div className={`pcard-face ${red ? 'is-red' : 'is-ink'}`}>
           <div className="pcard-corner pcard-corner--top" aria-hidden="true">
             <span>{event.time}</span>
             <Suit suit={suit} />
           </div>
-          {media ? (
-            <>
-              <button
-                type="button"
-                className={`pcard-play pcard-play--${media.kind}`}
-                onClick={() => setOpen(true)}
-                aria-label={media.buttonLabel}
-              >
-                <Chip color={media.kind === 'map' ? 'green' : red ? 'red' : 'blue'} suit={suit} />
-                {media.kind === 'map' ? (
-                  <svg className="pcard-play-icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 2.5a7 7 0 0 0-7 7c0 5.3 7 12 7 12s7-6.7 7-12a7 7 0 0 0-7-7Zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2Z" fill="currentColor" />
-                  </svg>
-                ) : (
-                  <svg className="pcard-play-icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor" />
-                  </svg>
-                )}
-              </button>
-              <VideoSheet open={open} onClose={() => setOpen(false)} title={event.title} media={media} />
-            </>
+          {photo ? (
+            <figure className="pcard-photo">
+              <img src={event.image} alt={event.place} loading="lazy" decoding="async" onError={() => setImgOk(false)} />
+              {mediaButton}
+            </figure>
           ) : (
-            <Suit suit={suit} className="pcard-pip" />
+            mediaButton ?? <Suit suit={suit} className="pcard-pip" />
           )}
+          {media && <VideoSheet open={open} onClose={() => setOpen(false)} title={event.title} media={media} />}
           <div className="pcard-body">
             <p className="pcard-time">
               <span className="sr-only">À </span>

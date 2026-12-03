@@ -43,6 +43,8 @@ export const days = [
         title: 'Activité 1 : Laser Park',
         text: 'Départ pour le Laser Park. Équipes, lasers, et zéro pitié.',
         place: 'Laser Park',
+        // Photo du lieu : déposer le fichier dans app/public/lieux/
+        image: '/lieux/laser-park.jpg',
         // Vidéo TikTok : l'identifiant est le grand nombre dans l'URL tiktok.com/@…/video/<id>
         video: { tiktokId: '7626728059688717588', url: 'https://vt.tiktok.com/ZSsbbCW93/' },
       },
@@ -51,6 +53,7 @@ export const days = [
         title: 'Ravitaillement snacks',
         text: 'On fait le plein de trucs à grignoter pour la suite de la journée.',
         place: 'Auchan Garden Plaza',
+        image: '/lieux/auchan-garden-plaza.jpg',
         // Plan Google Maps : le texte de recherche du lieu
         map: { query: 'Auchan Garden Plaza, Abidjan' },
       },
