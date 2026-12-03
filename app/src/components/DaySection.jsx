@@ -23,7 +23,7 @@ export default function DaySection({ day }) {
           stagger: 0.03,
           scrollTrigger: { trigger: q('.day-head')[0], start: 'top 75%' },
         })
-        gsap.from(q('.day-badge, .day-date, .day-intro'), {
+        gsap.from(q('.day-badge, .day-date, .day-intro, .day-empty'), {
           y: 24,
           autoAlpha: 0,
           duration: 0.9,
@@ -45,7 +45,7 @@ export default function DaySection({ day }) {
         })
 
         // La ligne du temps se remplit au fil du scroll
-        gsap.fromTo(
+        if (q('.timeline').length) gsap.fromTo(
           q('.timeline-fill'),
           { scaleY: 0 },
           { scaleY: 1, ease: 'none', scrollTrigger: { trigger: q('.timeline')[0], start: 'top 60%', end: 'bottom 60%', scrub: 0.4 } },
@@ -99,9 +99,12 @@ export default function DaySection({ day }) {
           {day.theme}
         </h2>
         <p className="day-date">{day.date}</p>
-        <p className="day-intro">{day.intro}</p>
+        {day.intro && <p className="day-intro">{day.intro}</p>}
       </div>
 
+      {day.events.length === 0 ? (
+        <p className="day-empty">Le programme de cette journée arrive bientôt.</p>
+      ) : (
       <ol className="timeline">
         <li className="timeline-rail" aria-hidden="true">
           <span className="timeline-fill" />
@@ -110,6 +113,7 @@ export default function DaySection({ day }) {
           <EventItem key={ev.title} event={ev} index={i} />
         ))}
       </ol>
+      )}
     </section>
   )
 }

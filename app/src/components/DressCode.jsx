@@ -52,7 +52,7 @@ export default function DressCode() {
             <div className="dress-copy">
               <p className="dress-day">{d.day}</p>
               <h3 className="dress-name">{d.title}</h3>
-              <p className="dress-text">{d.text}</p>
+              {d.text && <p className="dress-text">{d.text}</p>}
             </div>
           </li>
         ))}

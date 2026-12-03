@@ -1106,3 +1106,18 @@ html.sheet-open {
   }
 }
 
+
+.day-empty {
+  align-self: start;
+  padding: 22px 24px;
+  border-radius: 24px;
+  background: color-mix(in oklab, var(--c) 10%, white);
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+@media (min-width: 760px) {
+  .dress-list:has(> :only-child) {
+    grid-template-columns: 1fr;
+  }
+}

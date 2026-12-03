@@ -33,14 +33,17 @@ export default function EventItem({ event, index }) {
         )}
         <div className="ev-body">
           <h3 className="ev-title">{event.title}</h3>
-          <p className="ev-text">{event.text}</p>
+          {event.text && <p className="ev-text">{event.text}</p>}
+          {(event.place || media) && (
           <div className="ev-foot">
-            <p className="ev-place">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                {icons.map}
-              </svg>
-              {event.place}
-            </p>
+            {event.place && (
+              <p className="ev-place">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  {icons.map}
+                </svg>
+                {event.place}
+              </p>
+            )}
             {media && (
               <button type="button" className={`ev-action ev-action--${media.kind}`} onClick={() => setOpen(true)} aria-label={media.buttonLabel}>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -50,6 +53,7 @@ export default function EventItem({ event, index }) {
               </button>
             )}
           </div>
+          )}
         </div>
       </article>
       {media && <VideoSheet open={open} onClose={() => setOpen(false)} title={event.title} media={media} />}
