@@ -57,15 +57,15 @@ export default function Hero() {
   return (
     <header className="hero" ref={root} id="top">
       <div className="hero-stickers" aria-hidden="true">
-        {stickers.map(({ Shape: StickerShape, x, y, s, c, depth, spin }, i) => (
+        {stickers.map((st, i) => (
           <div
             key={i}
             className="sticker"
-            data-depth={depth}
-            data-spin={spin}
-            style={{ left: `${x}%`, top: `${y}%`, '--s': s, color: c }}
+            data-depth={st.depth}
+            data-spin={st.spin}
+            style={{ left: `${st.x}%`, top: `${st.y}%`, '--s': st.s, color: st.c }}
           >
-            <StickerShape />
+            <st.Shape />
           </div>
         ))}
       </div>
