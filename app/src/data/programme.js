@@ -1,0 +1,77 @@
+// ─────────────────────────────────────────────────────────────
+//  LE PROGRAMME — tout le contenu du site se modifie ici.
+//  Horaires, activités, lieux et textes sont des exemples :
+//  remplacez-les par le vrai planning de la crew.
+// ─────────────────────────────────────────────────────────────
+
+// Début du weekend (heure locale du téléphone) — sert au compte à rebours.
+export const KICKOFF = '2027-01-01T13:00:00'
+export const END = '2027-01-03T02:00:00'
+
+export const days = [
+  {
+    id: 'jour-1',
+    number: 1,
+    theme: 'Enjoy Life',
+    date: 'Vendredi 1er janvier 2027',
+    shortDate: '01.01.27',
+    felt: '#8c1230', // couleur du tapis pour cette journée
+    suits: ['heart', 'diamond'],
+    intro: 'On ouvre l’année en grand : bonne table, belles tenues, et on profite de chaque minute.',
+    events: [
+      { time: '13h', title: 'Brunch du Nouvel An', text: 'Pancakes, œufs, jus frais. On se remet doucement de la veille.', place: 'Lieu à confirmer' },
+      { time: '15h30', title: 'Balade & shooting', text: 'Sortie en ville et première photo de famille de 2027.', place: 'Centre-ville' },
+      { time: '18h', title: 'Apéro rooftop', text: 'Cocktails au coucher du soleil, la playlist est déjà prête.', place: 'Rooftop à réserver' },
+      { time: '20h30', title: 'Grand dîner', text: 'Une seule grande tablée et un toast à l’année qui commence.', place: 'Restaurant à réserver' },
+      { time: '23h', title: 'La soirée', text: 'Club ou soirée privée. Le dress code est de rigueur.', place: 'Surprise' },
+    ],
+  },
+  {
+    id: 'jour-2',
+    number: 2,
+    theme: 'Chill & Fun',
+    date: 'Samedi 2 janvier 2027',
+    shortDate: '02.01.27',
+    felt: '#1d3a9e',
+    suits: ['club', 'spade'],
+    intro: 'Zéro réveil, zéro stress. On récupère, on rigole, et on finit sur une dernière partie.',
+    events: [
+      { time: '12h', title: 'Déjeuner chacun chez soi', text: 'Chacun mange à la maison et prend des forces pour l’après-midi.', place: 'Chacun chez soi' },
+      { time: '13h', title: 'Rassemblement', text: 'Tout le monde au point de rendez-vous, on part ensemble.', place: 'Lieu à confirmer' },
+      {
+        time: '13h30',
+        title: 'Activité 1 : Laser Park',
+        text: 'Départ pour le Laser Park. Équipes, lasers, et zéro pitié.',
+        place: 'Laser Park',
+        // Vidéo TikTok : l'identifiant est le grand nombre dans l'URL tiktok.com/@…/video/<id>
+        video: { tiktokId: '7626728059688717588', url: 'https://vt.tiktok.com/ZSsbbCW93/' },
+      },
+      {
+        time: '16h',
+        title: 'Ravitaillement snacks',
+        text: 'On fait le plein de trucs à grignoter pour la suite de la journée.',
+        place: 'Auchan Garden Plaza',
+        // Plan Google Maps : le texte de recherche du lieu
+        map: { query: 'Auchan Garden Plaza, Abidjan' },
+      },
+      { time: '17h', title: 'Spa & détente', text: 'Hammam, jacuzzi, sieste. Le corps a bien mérité ça.', place: 'Spa à réserver' },
+      { time: '20h', title: 'Soirée jeux', text: 'Poker, blind test, FIFA, et un dîner fait maison.', place: 'À la maison' },
+      { time: 'Minuit', title: 'Dernière main', text: 'Dernier toast, dernière photo. Rendez-vous l’an prochain.', place: 'Même table' },
+    ],
+  },
+]
+
+export const dressCode = [
+  { day: 'Jour 1 · Enjoy Life', title: 'Chic de soirée', text: 'Noir, or et tout ce qui brille. Chemise ouverte, belle robe, belles chaussures.', chip: 'red' },
+  { day: 'Jour 2 · Chill & Fun', title: 'Confort stylé', text: 'Survêt’ propre, sneakers, couleurs vives. Le confort, mais avec du style.', chip: 'blue' },
+]
+
+export const checklist = [
+  'Tenue de soirée pour le jour 1',
+  'Tenue confort pour le jour 2',
+  'Maillot de bain pour le spa',
+  'Chargeur et batterie externe',
+  'Du cash pour la cagnotte',
+  'Un jeu de cartes',
+  'La bonne humeur',
+]
