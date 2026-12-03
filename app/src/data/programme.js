@@ -16,7 +16,20 @@ export const days = [
     date: '1er janvier 2027',
     color: '#ff5a1f', // couleur principale de la journée
     color2: '#ff3d8b', // couleur secondaire
-    events: [],
+    events: [
+      { time: 'D’abord', title: 'Chacun déjeune chez lui' },
+      { time: '15h', title: 'Rassemblement' },
+      {
+        time: '16h',
+        title: 'Départ pour le shooting',
+        place: 'Galerie Cécile Fakhoury',
+        image: '/lieux/galerie-cecile-fakhoury.jpg',
+        imageFocus: '50% 55%',
+        video: { tiktokId: '7665254496229985557', url: 'https://vt.tiktok.com/ZSsbKj3LN/' },
+      },
+      { time: 'Ensuite', title: 'Balade' },
+      { time: 'Enfin', title: 'Soirée alcool' },
+    ],
   },
   {
     id: 'jour-2',
