@@ -74,8 +74,8 @@ export const checklist = [
   'Tenue de soirée pour le jour 1',
   'Tenue confort pour le jour 2',
   'Maillot de bain pour le spa',
-  'Chargeur et batterie externe',
-  'Du cash pour la cagnotte',
+  'Chargeur et power bank',
+  'Ne pas sortir les poches vides',
   'Un jeu de cartes',
   'La bonne humeur',
 ]
