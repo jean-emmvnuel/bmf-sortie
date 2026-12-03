@@ -74,6 +74,9 @@ export const days = [
   },
 ]
 
-export const dressCode = [{ day: 'Jour 2 · Chill & Fun', title: 'Du noir dans son outfit', color: '#2f5bff' }]
+export const dressCode = [
+  { day: 'Jour 1 · Enjoy Life', title: 'Libre', text: 'Chacun s’habille comme il veut.', color: '#ff5a1f' },
+  { day: 'Jour 2 · Chill & Fun', title: 'Du noir dans son outfit', color: '#2f5bff' },
+]
 
 export const checklist = ['Chargeur et power bank', 'Ne pas sortir les poches vides']

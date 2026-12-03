@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { SplitText } from 'gsap/SplitText'
 import { useGSAP } from '@gsap/react'
@@ -16,43 +16,59 @@ const stickers = [
   { Shape: Star, x: 84, y: 86, s: 10, c: 'var(--pink)', depth: 1.4, spin: 1 },
 ]
 
-export default function Hero() {
+export default function Hero({ ready = true }) {
   const root = useRef(null)
+  const intro = useRef(null)
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia()
       mm.add('(prefers-reduced-motion: no-preference)', () => {
         const split = SplitText.create('.hero-title .w', { type: 'words,chars', mask: 'chars' })
-        const tl = gsap.timeline({ defaults: { ease: 'expo.out' } })
+        const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } })
         tl.from('.hero-mark', { y: -30, autoAlpha: 0, duration: 0.9 })
           .from(split.chars, { yPercent: 115, rotate: 8, duration: 1.1, stagger: 0.025 }, 0.1)
           .from('.hero-pill', { y: 30, scale: 0.8, autoAlpha: 0, duration: 0.9, stagger: 0.1, ease: 'back.out(1.6)' }, 0.55)
           .from('.cd-tile', { y: 40, rotate: (i) => (i % 2 ? 6 : -6), autoAlpha: 0, duration: 0.9, stagger: 0.07 }, 0.7)
           .from('.hero-cta', { y: 20, autoAlpha: 0, duration: 0.8 }, 0.95)
           .from('.sticker', { scale: 0, rotate: -90, duration: 1.2, stagger: { each: 0.08, from: 'random' }, ease: 'back.out(1.7)' }, 0.3)
+        intro.current = tl
+        if (ready) tl.play()
 
+        const st = { trigger: root.current, start: 'top top', end: 'bottom top', scrub: 0.6 }
         gsap.utils.toArray('.sticker').forEach((el) => {
           const depth = Number(el.dataset.depth)
           const spin = Number(el.dataset.spin)
           gsap.to(el, {
-            y: () => -window.innerHeight * 0.45 * depth,
-            rotate: `+=${120 * (spin || 0.3)}`,
+            y: () => -window.innerHeight * 0.6 * depth,
+            scale: 1 + depth * 0.4,
+            rotate: `+=${160 * (spin || 0.4)}`,
             ease: 'none',
-            scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
+            scrollTrigger: { ...st, scrub: true },
           })
         })
-        gsap.to('.hero-title', {
-          scale: 0.9,
-          y: () => window.innerHeight * 0.12,
-          ease: 'none',
-          scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
+        // En quittant l'accueil, les mots du titre s'envolent chacun dans sa direction
+        split.words.forEach((w, i) => {
+          gsap.to(w, {
+            x: () => (i % 2 ? 1 : -1) * window.innerWidth * gsap.utils.random(0.25, 0.5),
+            y: () => window.innerHeight * gsap.utils.random(-0.15, 0.25),
+            rotate: gsap.utils.random(-35, 35),
+            ease: 'none',
+            scrollTrigger: st,
+          })
         })
+        gsap.to('.hero-pill', { x: (i) => (i % 2 ? 1 : -1) * window.innerWidth * 0.6, ease: 'none', scrollTrigger: st })
+        gsap.to('.hero-mark', { scale: 1.8, yPercent: -60, ease: 'none', scrollTrigger: st })
+        gsap.to('.countdown, .cd-status', { y: () => window.innerHeight * 0.2, scale: 0.85, autoAlpha: 0, ease: 'none', scrollTrigger: st })
         return () => split.revert()
       })
     },
     { scope: root },
   )
+
+  useEffect(() => {
+    if (ready) intro.current?.play()
+  }, [ready])
 
   return (
     <header className="hero" ref={root} id="top">
