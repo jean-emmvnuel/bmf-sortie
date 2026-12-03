@@ -15,10 +15,10 @@ function Reel({ digit }) {
   )
 }
 
-function Unit({ value, label, pad = 2 }) {
+function Unit({ value, label, pad = 2, color }) {
   const digits = String(value).padStart(pad, '0').split('').map(Number)
   return (
-    <div className="cd-unit">
+    <div className="cd-tile" style={{ '--c': color }}>
       <div className="cd-window">
         {digits.map((d, i) => (
           <Reel key={digits.length - i} digit={d} />
@@ -45,10 +45,10 @@ export default function Countdown() {
   const end = new Date(END).getTime()
 
   if (now >= end) {
-    return <p className="cd-status">Les jeux sont faits. Merci pour ce weekend, la famille.</p>
+    return <p className="cd-status">C’était le weekend de l’année. Merci la famille.</p>
   }
   if (now >= start) {
-    return <p className="cd-status">La partie a commencé. Regarde le programme du jour.</p>
+    return <p className="cd-status">C’est parti ! Regarde le programme du jour.</p>
   }
 
   const t = split(start - now)
@@ -56,11 +56,11 @@ export default function Countdown() {
   return (
     <div className="countdown">
       <p className="sr-only">{spoken}</p>
-      <div className="cd-machine" aria-hidden="true">
-        <Unit value={t.d} label="jours" pad={t.d > 99 ? 3 : 2} />
-        <Unit value={t.h} label="heures" />
-        <Unit value={t.m} label="min" />
-        <Unit value={t.s} label="sec" />
+      <div className="cd-row" aria-hidden="true">
+        <Unit value={t.d} label="jours" pad={t.d > 99 ? 3 : 2} color="var(--orange)" />
+        <Unit value={t.h} label="heures" color="var(--pink)" />
+        <Unit value={t.m} label="min" color="var(--blue)" />
+        <Unit value={t.s} label="sec" color="var(--lime)" />
       </div>
     </div>
   )

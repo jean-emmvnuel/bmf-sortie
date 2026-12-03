@@ -1,20 +1,19 @@
 import { useRef } from 'react'
 import gsap from 'gsap'
+import { SplitText } from 'gsap/SplitText'
 import { useGSAP } from '@gsap/react'
 import Mark from './Mark'
-import Chip from './Chip'
-import { CardBack } from './PlayingCard'
 import Countdown from './Countdown'
+import { Star, Flower, Squiggle, Blob, Arch } from './Shapes'
 
-// Décor posé sur le tapis : position (%), rotation, profondeur de parallaxe
-const props = [
-  { kind: 'chip', color: 'red', suit: 'heart', x: 8, y: 18, s: 9, r: -12, depth: 1.4 },
-  { kind: 'chip', color: 'yellow', suit: 'diamond', x: 15, y: 70, s: 7, r: 20, depth: 0.8 },
-  { kind: 'chip', color: 'blue', suit: 'club', x: 84, y: 22, s: 8, r: 8, depth: 1.1 },
-  { kind: 'chip', color: 'purple', suit: 'spade', x: 90, y: 66, s: 10, r: -25, depth: 1.6 },
-  { kind: 'chip', color: 'ivory', suit: 'heart', x: 74, y: 84, s: 5.5, r: 40, depth: 0.6 },
-  { kind: 'card', x: 3, y: 44, s: 10, r: -18, depth: 0.9 },
-  { kind: 'card', x: 80, y: 42, s: 9, r: 14, depth: 1.25 },
+// Stickers posés autour du titre : position (%), taille (vw mobile), couleur, profondeur
+const stickers = [
+  { Shape: Flower, x: 10, y: 16, s: 17, c: 'var(--pink)', depth: 1.3, spin: 1 },
+  { Shape: Star, x: 88, y: 13, s: 15, c: 'var(--yellow)', depth: 0.9, spin: -1 },
+  { Shape: Blob, x: 92, y: 52, s: 11, c: 'var(--blue)', depth: 1.6, spin: 0 },
+  { Shape: Squiggle, x: 8, y: 60, s: 20, c: 'var(--lime)', depth: 0.7, spin: 0 },
+  { Shape: Arch, x: 14, y: 88, s: 12, c: 'var(--orange)', depth: 1.1, spin: 0 },
+  { Shape: Star, x: 84, y: 86, s: 10, c: 'var(--pink)', depth: 1.4, spin: 1 },
 ]
 
 export default function Hero() {
@@ -23,103 +22,75 @@ export default function Hero() {
   useGSAP(
     () => {
       const mm = gsap.matchMedia()
-      mm.add(
-        { motion: '(prefers-reduced-motion: no-preference)', reduce: '(prefers-reduced-motion: reduce)' },
-        ({ conditions }) => {
-          if (conditions.reduce) {
-            gsap.from('.hero-copy > *', { autoAlpha: 0, duration: 0.6, stagger: 0.08 })
-            return
-          }
-          const tl = gsap.timeline({ defaults: { ease: 'expo.out' } })
-          tl.from('.hero .mark path', { yPercent: 60, autoAlpha: 0, duration: 1.2, stagger: 0.05 })
-            .from('.hero .mark rect', { scaleX: 0, transformOrigin: 'left center', duration: 1.1 }, 0.1)
-            .from('.hero-title .line > span', { yPercent: 110, duration: 1.1, stagger: 0.09 }, 0.25)
-            .from('.hero-sub, .countdown, .cd-status, .hero-cta', { y: 24, autoAlpha: 0, duration: 0.9, stagger: 0.08 }, 0.55)
-            .from(
-              '.hero-prop',
-              {
-                y: () => -window.innerHeight * 0.9,
-                rotation: () => gsap.utils.random(-200, 200),
-                autoAlpha: 0,
-                duration: 1.3,
-                ease: 'bounce.out',
-                stagger: { each: 0.07, from: 'random' },
-              },
-              0.2,
-            )
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        const split = SplitText.create('.hero-title .w', { type: 'words,chars', mask: 'chars' })
+        const tl = gsap.timeline({ defaults: { ease: 'expo.out' } })
+        tl.from('.hero-mark', { y: -30, autoAlpha: 0, duration: 0.9 })
+          .from(split.chars, { yPercent: 115, rotate: 8, duration: 1.1, stagger: 0.025 }, 0.1)
+          .from('.hero-pill', { y: 30, scale: 0.8, autoAlpha: 0, duration: 0.9, stagger: 0.1, ease: 'back.out(1.6)' }, 0.55)
+          .from('.cd-tile', { y: 40, rotate: (i) => (i % 2 ? 6 : -6), autoAlpha: 0, duration: 0.9, stagger: 0.07 }, 0.7)
+          .from('.hero-cta', { y: 20, autoAlpha: 0, duration: 0.8 }, 0.95)
+          .from('.sticker', { scale: 0, rotate: -90, duration: 1.2, stagger: { each: 0.08, from: 'random' }, ease: 'back.out(1.7)' }, 0.3)
 
-          // Parallaxe : chaque objet glisse à sa propre vitesse quand on quitte la table
-          gsap.utils.toArray('.hero-prop').forEach((el) => {
-            const depth = Number(el.dataset.depth)
-            gsap.to(el, {
-              y: () => -window.innerHeight * 0.5 * depth,
-              rotation: `+=${depth * 40}`,
-              ease: 'none',
-              scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
-            })
-          })
-          gsap.to('.hero-copy', {
-            y: () => window.innerHeight * 0.18,
-            autoAlpha: 0.2,
+        gsap.utils.toArray('.sticker').forEach((el) => {
+          const depth = Number(el.dataset.depth)
+          const spin = Number(el.dataset.spin)
+          gsap.to(el, {
+            y: () => -window.innerHeight * 0.45 * depth,
+            rotate: `+=${120 * (spin || 0.3)}`,
             ease: 'none',
             scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
           })
-        },
-      )
+        })
+        gsap.to('.hero-title', {
+          scale: 0.9,
+          y: () => window.innerHeight * 0.12,
+          ease: 'none',
+          scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
+        })
+        return () => split.revert()
+      })
     },
     { scope: root },
   )
 
   return (
-    <header className="hero" ref={root} data-felt="#0b5d3b" id="top">
-      <div className="hero-props" aria-hidden="true">
-        {props.map((p, i) =>
-          p.kind === 'chip' ? (
-            <div
-              key={i}
-              className="hero-prop"
-              data-depth={p.depth}
-              style={{ left: `${p.x}%`, top: `${p.y}%`, '--s': p.s, rotate: `${p.r}deg` }}
-            >
-              <Chip color={p.color} suit={p.suit} />
-            </div>
-          ) : (
-            <div
-              key={i}
-              className="hero-prop hero-prop--card"
-              data-depth={p.depth}
-              style={{ left: `${p.x}%`, top: `${p.y}%`, '--s': p.s, rotate: `${p.r}deg` }}
-            >
-              <CardBack />
-            </div>
-          ),
-        )}
+    <header className="hero" ref={root} id="top">
+      <div className="hero-stickers" aria-hidden="true">
+        {stickers.map(({ Shape: StickerShape, x, y, s, c, depth, spin }, i) => (
+          <div
+            key={i}
+            className="sticker"
+            data-depth={depth}
+            data-spin={spin}
+            style={{ left: `${x}%`, top: `${y}%`, '--s': s, color: c }}
+          >
+            <StickerShape />
+          </div>
+        ))}
       </div>
 
       <div className="hero-copy">
         <Mark className="hero-mark" label="BMF — Black Mafia Family" />
         <h1 className="hero-title">
-          <span className="line">
-            <span>Deux jours,</span>
-          </span>
-          <span className="line">
-            <span>
-              une seule <em>table.</em>
-            </span>
+          <span className="w">Deux jours,</span>
+          <span className="w">
+            une seule <em>famille.</em>
           </span>
         </h1>
-        <p className="hero-sub">
-          <span>1er &amp; 2 janvier 2027</span>
-          <span className="dot" aria-hidden="true" />
-          <span>Enjoy Life</span>
-          <span className="dot" aria-hidden="true" />
-          <span>Chill &amp; Fun</span>
-        </p>
+        <ul className="hero-pills" aria-label="Les deux journées">
+          <li className="hero-pill" style={{ '--c': 'var(--orange)' }}>
+            <strong>Ven. 1er janv.</strong> Enjoy Life
+          </li>
+          <li className="hero-pill" style={{ '--c': 'var(--blue)' }}>
+            <strong>Sam. 2 janv.</strong> Chill &amp; Fun
+          </li>
+        </ul>
         <Countdown />
         <a className="hero-cta" href="#jour-1">
           Voir le programme
           <svg viewBox="0 0 20 20" aria-hidden="true">
-            <path d="M10 3v13m0 0-5-5m5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M10 3v13m0 0-5-5m5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </a>
       </div>

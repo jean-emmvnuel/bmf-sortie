@@ -15,8 +15,8 @@ export const days = [
     theme: 'Enjoy Life',
     date: 'Vendredi 1er janvier 2027',
     shortDate: '01.01.27',
-    felt: '#8c1230', // couleur du tapis pour cette journée
-    suits: ['heart', 'diamond'],
+    color: '#ff5a1f', // couleur principale de la journée
+    color2: '#ff3d8b', // couleur secondaire
     intro: 'On ouvre l’année en grand : bonne table, belles tenues, et on profite de chaque minute.',
     events: [
       { time: '13h', title: 'Brunch du Nouvel An', text: 'Pancakes, œufs, jus frais. On se remet doucement de la veille.', place: 'Lieu à confirmer' },
@@ -32,9 +32,9 @@ export const days = [
     theme: 'Chill & Fun',
     date: 'Samedi 2 janvier 2027',
     shortDate: '02.01.27',
-    felt: '#1d3a9e',
-    suits: ['club', 'spade'],
-    intro: 'Zéro réveil, zéro stress. On récupère, on rigole, et on finit sur une dernière partie.',
+    color: '#2f5bff',
+    color2: '#b8f03a',
+    intro: 'Zéro réveil, zéro stress. On récupère, on rigole, et on finit la soirée tous ensemble.',
     events: [
       { time: '12h', title: 'Déjeuner chacun chez soi', text: 'Chacun mange à la maison et prend des forces pour l’après-midi.', place: 'Chacun chez soi' },
       { time: '13h', title: 'Rassemblement', text: 'Tout le monde au point de rendez-vous, on part ensemble.', place: 'Lieu à confirmer' },
@@ -60,14 +60,14 @@ export const days = [
       },
       { time: '17h', title: 'Spa & détente', text: 'Hammam, jacuzzi, sieste. Le corps a bien mérité ça.', place: 'Spa à réserver' },
       { time: '20h', title: 'Soirée jeux', text: 'Poker, blind test, FIFA, et un dîner fait maison.', place: 'À la maison' },
-      { time: 'Minuit', title: 'Dernière main', text: 'Dernier toast, dernière photo. Rendez-vous l’an prochain.', place: 'Même table' },
+      { time: 'Minuit', title: 'Dernier toast', text: 'Dernier verre, dernière photo. Rendez-vous l’an prochain.', place: 'À la maison' },
     ],
   },
 ]
 
 export const dressCode = [
-  { day: 'Jour 1 · Enjoy Life', title: 'Chic de soirée', text: 'Noir, or et tout ce qui brille. Chemise ouverte, belle robe, belles chaussures.', chip: 'red' },
-  { day: 'Jour 2 · Chill & Fun', title: 'Confort stylé', text: 'Survêt’ propre, sneakers, couleurs vives. Le confort, mais avec du style.', chip: 'blue' },
+  { day: 'Jour 1 · Enjoy Life', title: 'Chic de soirée', text: 'Noir, or et tout ce qui brille. Chemise ouverte, belle robe, belles chaussures.', color: '#ff5a1f' },
+  { day: 'Jour 2 · Chill & Fun', title: 'Confort stylé', text: 'Survêt’ propre, sneakers, couleurs vives. Le confort, mais avec du style.', color: '#2f5bff' },
 ]
 
 export const checklist = [

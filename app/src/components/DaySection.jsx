@@ -2,79 +2,77 @@ import { useRef } from 'react'
 import gsap from 'gsap'
 import { SplitText } from 'gsap/SplitText'
 import { useGSAP } from '@gsap/react'
-import PlayingCard from './PlayingCard'
-import Suit from './Suit'
+import EventItem from './EventItem'
+import { Star, Flower } from './Shapes'
 
 export default function DaySection({ day }) {
   const root = useRef(null)
 
   useGSAP(
     () => {
-      const mm = gsap.matchMedia()
       const q = gsap.utils.selector(root)
+      const mm = gsap.matchMedia()
 
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        const split = SplitText.create(q('.day-theme')[0], { type: 'chars', mask: 'chars' })
+        const split = SplitText.create(q('.day-title')[0], { type: 'chars,words', mask: 'chars' })
         gsap.from(split.chars, {
-          yPercent: 105,
-          duration: 1,
+          yPercent: 120,
+          rotate: 10,
+          duration: 1.1,
           ease: 'expo.out',
-          stagger: 0.035,
-          scrollTrigger: { trigger: root.current, start: 'top 70%' },
+          stagger: 0.03,
+          scrollTrigger: { trigger: q('.day-head')[0], start: 'top 75%' },
         })
-        gsap.from(q('.day-meta, .day-intro'), {
-          y: 20,
+        gsap.from(q('.day-badge, .day-date, .day-intro'), {
+          y: 24,
           autoAlpha: 0,
           duration: 0.9,
           ease: 'expo.out',
           stagger: 0.08,
-          scrollTrigger: { trigger: root.current, start: 'top 60%' },
+          scrollTrigger: { trigger: q('.day-head')[0], start: 'top 70%' },
+        })
+
+        // Le grand numéro du jour glisse en sens inverse du scroll
+        gsap.fromTo(
+          q('.day-bignum'),
+          { yPercent: 30 },
+          { yPercent: -30, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true } },
+        )
+        gsap.to(q('.day-deco'), {
+          rotate: 220,
+          ease: 'none',
+          scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true },
+        })
+
+        // La ligne du temps se remplit au fil du scroll
+        gsap.fromTo(
+          q('.timeline-fill'),
+          { scaleY: 0 },
+          { scaleY: 1, ease: 'none', scrollTrigger: { trigger: q('.timeline')[0], start: 'top 60%', end: 'bottom 60%', scrub: 0.4 } },
+        )
+
+        q('.ev').forEach((ev) => {
+          const tl = gsap.timeline({ scrollTrigger: { trigger: ev, start: 'top 82%' } })
+          tl.from(ev.querySelector('.ev-dot'), { scale: 0, duration: 0.6, ease: 'back.out(3)' })
+            .from(ev.querySelector('.ev-time'), { x: -24, autoAlpha: 0, duration: 0.7, ease: 'expo.out' }, 0.05)
+            .from(ev.querySelector('.ev-card'), { y: 60, rotate: 2.5, autoAlpha: 0, duration: 1, ease: 'expo.out' }, 0.1)
+          const photo = ev.querySelector('.ev-photo')
+          if (photo) {
+            tl.from(photo, { clipPath: 'inset(100% 0% 0% 0% round 18px)', duration: 1.1, ease: 'expo.inOut' }, 0.2)
+            gsap.fromTo(
+              photo.querySelector('img'),
+              { scale: 1.25, yPercent: -6 },
+              { scale: 1.05, yPercent: 6, ease: 'none', scrollTrigger: { trigger: photo, start: 'top bottom', end: 'bottom top', scrub: true } },
+            )
+          }
         })
         return () => split.revert()
       })
 
-      // Grand écran : la section se fige et le croupier distribue les cartes au fil du scroll
-      mm.add('(min-width: 900px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)', () => {
-        const deck = q('.deck')[0]
-        const slots = q('.pcard-slot')
-        const tl = gsap.timeline({
-          defaults: { ease: 'power3.out' },
-          scrollTrigger: {
-            trigger: q('.day-stage')[0],
-            start: 'top top',
-            end: () => `+=${slots.length * window.innerHeight * 0.55}`,
-            pin: true,
-            scrub: 0.7,
-            invalidateOnRefresh: true,
-          },
-        })
-        slots.forEach((slot, i) => {
-          const card = slot.querySelector('.pcard')
-          const inner = slot.querySelector('.pcard-inner')
-          const dx = () => deck.offsetLeft + deck.offsetWidth / 2 - (slot.offsetLeft + slot.offsetWidth / 2)
-          const dy = () => deck.offsetTop + deck.offsetHeight / 2 - (slot.offsetTop + slot.offsetHeight / 2)
-          tl.from(card, { x: dx, y: dy, rotation: () => 8 - gsap.utils.random(-3, 3), scale: () => deck.offsetWidth / slot.offsetWidth, duration: 1 }, i)
-            .from(inner, { rotateY: 180, duration: 0.7, ease: 'power2.inOut' }, i + 0.45)
-            .to(q('.deck-card')[i] ?? {}, { autoAlpha: 0, duration: 0.2 }, i)
-        })
-        tl.to({}, { duration: 0.6 })
-      })
-
-      // Mobile : chaque carte se retourne en entrant dans l'écran
-      mm.add('(max-width: 899px), (max-height: 619px)', () => {
-        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        if (reduce) return
-        q('.pcard-slot').forEach((slot, i) => {
-          gsap
-            .timeline({ scrollTrigger: { trigger: slot, start: 'top 85%' } })
-            .from(slot.querySelector('.pcard'), { y: 90, rotation: i % 2 ? 7 : -7, duration: 0.9, ease: 'expo.out' })
-            .from(slot.querySelector('.pcard-inner'), { rotateY: 180, duration: 0.8, ease: 'power2.inOut' }, 0.1)
-        })
-      })
-
-      mm.add('(prefers-reduced-motion: reduce)', () => {
-        q('.pcard-slot').forEach((slot) => {
-          gsap.from(slot, { autoAlpha: 0, duration: 0.5, scrollTrigger: { trigger: slot, start: 'top 90%' } })
+      // Le point de l'activité s'allume quand on passe dessus
+      q('.ev').forEach((ev) => {
+        gsap.to(ev, {
+          scrollTrigger: { trigger: ev, start: 'top 60%', toggleClass: { targets: ev, className: 'is-on' } },
         })
       })
     },
@@ -82,43 +80,36 @@ export default function DaySection({ day }) {
   )
 
   return (
-    <section className="day" id={day.id} ref={root} data-felt={day.felt} style={{ '--felt': day.felt }} aria-labelledby={`${day.id}-title`}>
-      <div className="day-stage">
-        <div className="day-head">
-          <h2 className="day-title" id={`${day.id}-title`}>
-            <span className="sr-only">Jour {day.number} : </span>
-            <span className="day-theme">{day.theme}</span>
-          </h2>
-          <p className="day-meta">
-            <span className="day-num">Jour {day.number}</span>
-            <span className="day-suits" aria-hidden="true">
-              {day.suits.map((s) => (
-                <Suit key={s} suit={s} />
-              ))}
-            </span>
-            <span>{day.date}</span>
-          </p>
-          <p className="day-intro">{day.intro}</p>
+    <section
+      className="day"
+      id={day.id}
+      ref={root}
+      style={{ '--c': day.color, '--c2': day.color2 }}
+      aria-labelledby={`${day.id}-title`}
+    >
+      <div className="day-head">
+        <span className="day-bignum" aria-hidden="true">
+          0{day.number}
+        </span>
+        <div className="day-deco" aria-hidden="true">
+          {day.number === 1 ? <Flower /> : <Star />}
         </div>
-
-        <ol className="day-cards" style={{ '--n': day.events.length }}>
-          {day.events.map((ev, i) => (
-            <li
-              className="pcard-slot"
-              key={ev.title}
-              style={{ '--i': i, '--fan': i - (day.events.length - 1) / 2, '--lift': `${(i - (day.events.length - 1) / 2) ** 2 * 9}px` }}
-            >
-              <PlayingCard event={ev} suit={day.suits[i % day.suits.length]} index={i} />
-            </li>
-          ))}
-          <li className="deck" aria-hidden="true">
-            {day.events.map((ev, i) => (
-              <span className="deck-card" key={ev.title} style={{ '--k': i }} />
-            ))}
-            <span className="deck-card deck-card--base" />
-          </li>
-        </ol>
+        <p className="day-badge">Jour {day.number}</p>
+        <h2 className="day-title" id={`${day.id}-title`}>
+          {day.theme}
+        </h2>
+        <p className="day-date">{day.date}</p>
+        <p className="day-intro">{day.intro}</p>
       </div>
+
+      <ol className="timeline">
+        <li className="timeline-rail" aria-hidden="true">
+          <span className="timeline-fill" />
+        </li>
+        {day.events.map((ev, i) => (
+          <EventItem key={ev.title} event={ev} index={i} />
+        ))}
+      </ol>
     </section>
   )
 }

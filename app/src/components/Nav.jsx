@@ -25,6 +25,7 @@ export default function Nav() {
           </li>
         ))}
       </ul>
+      <span className="nav-progress" aria-hidden="true" />
     </nav>
   )
 }
