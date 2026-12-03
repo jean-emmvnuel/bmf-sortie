@@ -42,9 +42,10 @@ export const days = [
         time: '13h30',
         title: 'Activité 1 : Laser Park',
         text: 'Départ pour le Laser Park. Équipes, lasers, et zéro pitié.',
-        place: 'Laser Park',
-        // Photo du lieu : déposer le fichier dans app/public/lieux/
+        place: 'Laser Park Angré',
+        // Photo du lieu : fichier dans app/public/lieux/ (imageFocus = point à garder au centre du cadrage)
         image: '/lieux/laser-park.jpg',
+        imageFocus: '50% 52%',
         // Vidéo TikTok : l'identifiant est le grand nombre dans l'URL tiktok.com/@…/video/<id>
         video: { tiktokId: '7626728059688717588', url: 'https://vt.tiktok.com/ZSsbbCW93/' },
       },

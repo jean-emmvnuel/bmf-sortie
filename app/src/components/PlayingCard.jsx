@@ -39,7 +39,7 @@ export default function PlayingCard({ event, suit, index }) {
           </div>
           {photo ? (
             <figure className="pcard-photo">
-              <img src={event.image} alt={event.place} loading="lazy" decoding="async" onError={() => setImgOk(false)} />
+              <img src={event.image} alt={event.place} style={{ objectPosition: event.imageFocus }} loading="lazy" decoding="async" onError={() => setImgOk(false)} />
               {mediaButton}
             </figure>
           ) : (
