@@ -73,7 +73,8 @@ export const days = [
         imageFocus: '50% 40%',
         video: { tiktokId: '7663946957022448929', url: 'https://vt.tiktok.com/ZSsbp6Uad/' },
       },
-      { time: 'Après', title: 'Le dîner', text: 'Après les jeux, on termine la journée autour d’un bon dîner.', place: 'Lieu à confirmer' },
+      { time: 'Après', title: 'Le dîner', text: 'Après les jeux, on se retrouve autour d’un bon dîner.', place: 'Lieu à confirmer' },
+      { time: 'Fin', title: 'Soirée alcool', text: 'On termine la journée en beauté : verres, musique et bonne ambiance. Avec modération, et on rentre en sécurité.', place: 'Lieu à confirmer' },
     ],
   },
 ]
